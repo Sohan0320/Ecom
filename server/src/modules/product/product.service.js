@@ -1,50 +1,62 @@
+
 const productRepository = require("./product.repository");
 
 const createProduct = async (productData) => {
-  const product = {
-    name: productData.name.trim(),
-    description: productData.description.trim(),
-    price: Number(productData.price),
-    category: productData.category.trim(),
-    stock: Number(productData.stock),
-    createdAt: new Date(),
-    updatedAt: new Date()
-  };
-
-  return await productRepository.createProduct(product);
+  return productRepository.createProduct(productData);
 };
-const updateProduct = async (productId, productData) => {
-  const updatedProduct = {
-    ...productData,
-    updatedAt: new Date()
-  };
 
-  const result = await productRepository.updateProduct(
-    productId,
-    updatedProduct
-  );
+const getAllProducts = async (filters) => {
+  return productRepository.getAllProducts(filters);
+};
 
-  if (result.matchedCount === 0) {
+const getProductById = async (productId) => {
+  const product = await productRepository.getProductById(productId);
+
+  if (!product) {
     const error = new Error("Product not found");
     error.status = 404;
     throw error;
   }
 
-  return {
-    success: true,
-    message: "Product updated successfully"
-  };
+  return product;
 };
 
-const getProductById = async (productId) => {
-  return await productRepository.getProductById(productId);
+const updateProduct = async (productId, productData) => {
+  const result = await productRepository.updateProduct(
+    productId,
+    productData
+  );
+
+  if (!result || !result.value) {
+    const error = new Error("Product not found");
+    error.status = 404;
+    throw error;
+  }
+
+  return result.value;
 };
-const getAllProducts = async () => {
-  return await productRepository.getAllProducts();
+
+const deleteProduct = async (productId) => {
+  const result = await productRepository.deleteProduct(productId);
+
+  if (result.deletedCount === 0) {
+    const error = new Error("Product not found");
+    error.status = 404;
+    throw error;
+  }
+
+  return true;
 };
+
+const getProductAnalytics = async () => {
+  return productRepository.getProductAnalytics();
+};
+
 module.exports = {
   createProduct,
   getAllProducts,
   getProductById,
-  updateProduct
+  updateProduct,
+  deleteProduct,
+  getProductAnalytics
 };
