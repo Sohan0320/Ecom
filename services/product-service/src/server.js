@@ -8,7 +8,7 @@ const PORT = process.env.PORT || 5000;
 const startServer = async () => {
   try {
     await connectDB();
-await createProductIndexes();
+    await createProductIndexes();
     app.listen(PORT, () => {
       console.log(`SmartCart AI server running on port ${PORT}`);
     });

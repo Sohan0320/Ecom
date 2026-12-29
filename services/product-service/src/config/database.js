@@ -18,7 +18,6 @@ const connectDB = async () => {
     process.exit(1);
   }
 };
-
 const getDB = () => {
   if (!db) {
     throw new Error("Database not connected");
